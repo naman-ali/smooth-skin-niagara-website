@@ -824,6 +824,14 @@ const configuratorSerums: ConfiguratorSerum[] = [
     faceUpgrade: 115,
   },
   {
+    id: "msc-bioreg-spot",
+    name: "My Skin Chemistry BIOREG Spots",
+    description:
+      "A targeted brightening serum formulated with arbutin, tranexamic acid and glutathione to help reduce the appearance of dark spots, hyperpigmentation and uneven skin tone. Contains hyaluronic acid for added hydration.",
+    concerns: ["Hyperpigmentation", "Dark Spots", "Uneven Tone", "Brightening"],
+    faceUpgrade: 115,
+  },
+  {
     id: "pdrn-dmae-ha",
     name: "PDRN + DMAE + HA",
     description:

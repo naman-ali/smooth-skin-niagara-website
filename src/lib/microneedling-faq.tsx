@@ -335,13 +335,16 @@ export const microneedlingFaqCategories = [
         ),
       },
       {
-        q: "Can I combine different skincare upgrades?",
+        q: "Can I combine different serums in one treatment?",
         a: (
           <>
             <p>
-              The available formulations and appropriate combinations depend on
-              your skin concerns and professional assessment. Your treatment
-              provider can recommend the most suitable option.
+              Our Signature Hydrating Serum (HA) is included with every
+              treatment by default. You can select one or more advanced serums
+              — such as a Ready Medical formulation or a My Skin Chemistry
+              BIOREG serum — to replace it, each priced per vial. Your
+              treatment provider can recommend the most suitable combination
+              during your consultation.
             </p>
           </>
         ),

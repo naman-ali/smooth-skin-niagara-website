@@ -787,12 +787,12 @@ const serumUpgradeConfirmedAreas = new Set(configuratorAreas.map((a) => a.id));
 
 const CELLUMA_ADDON_PRICE = 40;
 
-// Applied during every treatment; advanced serums are added on top.
+// Selected by default for every treatment; an advanced serum selection replaces it.
 const baseSerum: ConfiguratorSerum = {
   id: "signature-hydrating",
-  name: "Signature Hydrating Serum",
+  name: "Signature Hydrating Serum (HA)",
   description:
-    "A sterile, high-potency hyaluronic acid serum applied during every treatment. It deeply hydrates, supports the skin's recovery and creates the smooth base every advanced serum builds on.",
+    "A sterile, high-potency hyaluronic acid serum included with every treatment by default. It deeply hydrates, supports the skin's recovery and leaves the skin smooth, plump and refreshed.",
   concerns: ["Hydration", "Recovery", "Glow"],
   faceUpgrade: 0,
 };
@@ -805,7 +805,7 @@ const configuratorSerums: ConfiguratorSerum[] = [
     description:
       "A sterile Ready Medical formulation featuring growth factors, signal proteins that tell your skin cells to repair and renew. Supports collagen production and skin regeneration, a popular choice for softening the look of fine lines and improving overall texture.",
     concerns: ["Fine Lines", "Skin Texture", "Skin Renewal", "Post-Acne Skin"],
-    faceUpgrade: 115,
+    faceUpgrade: 75,
   },
   {
     id: "rm-vitamin-c",
@@ -813,7 +813,7 @@ const configuratorSerums: ConfiguratorSerum[] = [
     description:
       "A sterile Ready Medical vitamin C formulation that helps brighten the complexion, supports collagen and improves the look of dullness, uneven tone and pigmentation.",
     concerns: ["Dullness", "Uneven Tone", "Pigmentation", "Radiance"],
-    faceUpgrade: 115,
+    faceUpgrade: 75,
   },
   {
     id: "rm-acne-solution",
@@ -821,7 +821,7 @@ const configuratorSerums: ConfiguratorSerum[] = [
     description:
       "A sterile Ready Medical formulation designed for acne-prone and congested skin. Helps calm the look of breakouts, refine the appearance of enlarged pores and support clearer-looking skin.",
     concerns: ["Acne-Prone Skin", "Breakouts", "Enlarged Pores", "Congestion"],
-    faceUpgrade: 115,
+    faceUpgrade: 75,
   },
   {
     id: "msc-bioreg-spot",
@@ -829,15 +829,15 @@ const configuratorSerums: ConfiguratorSerum[] = [
     description:
       "A targeted brightening serum formulated with arbutin, tranexamic acid and glutathione to help reduce the appearance of dark spots, hyperpigmentation and uneven skin tone. Contains hyaluronic acid for added hydration.",
     concerns: ["Hyperpigmentation", "Dark Spots", "Uneven Tone", "Brightening"],
-    faceUpgrade: 115,
+    faceUpgrade: 110,
   },
   {
     id: "pdrn-dmae-ha",
-    name: "PDRN + DMAE + HA",
+    name: "My Skin Chemistry BIOREG PDRN + DMAE + HA",
     description:
-      "An advanced formulation combining PDRN (salmon DNA) to support the skin's natural repair and renewal, DMAE to promote a firmer, more toned appearance, and hyaluronic acid for deep hydration. A great choice for firmness, elasticity, fine lines and overall skin texture.",
+      "An advanced My Skin Chemistry BIOREG formulation combining PDRN (salmon DNA) to support the skin's natural repair and renewal, DMAE to promote a firmer, more toned appearance, and hyaluronic acid for deep hydration. A great choice for firmness, elasticity, fine lines and overall skin texture.",
     concerns: ["Fine Lines", "Firmness", "Elasticity", "Hydration"],
-    faceUpgrade: 150,
+    faceUpgrade: 110,
   },
 ];
 
@@ -926,20 +926,23 @@ function TreatmentAreaIcon({ areaId }: { areaId: string }) {
 function MicroneedlingConfigurator() {
   const { open: openConsultation } = useConsultation();
   const [areaId, setAreaId] = useState("face");
-  const [serumIds, setSerumIds] = useState<string[]>([]);
+  const [serumIds, setSerumIds] = useState<string[]>([baseSerum.id]);
   const [sessionId, setSessionId] = useState("single");
   const [celluma, setCelluma] = useState(false);
-  const [showBaseSerumNote, setShowBaseSerumNote] = useState(false);
 
   const area = configuratorAreas.find((a) => a.id === areaId)!;
-  const selectedSerums = configuratorSerums.filter((s) =>
+  const selectedSerums = [baseSerum, ...configuratorSerums].filter((s) =>
     serumIds.includes(s.id),
   );
   const serumUpgrade = selectedSerums.reduce((sum, s) => sum + s.faceUpgrade, 0);
   const toggleSerum = (id: string) =>
-    setSerumIds((prev) =>
-      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id],
-    );
+    setSerumIds((prev) => {
+      if (id === baseSerum.id) return [baseSerum.id];
+      const next = prev.includes(id)
+        ? prev.filter((s) => s !== id)
+        : [...prev.filter((s) => s !== baseSerum.id), id];
+      return next.length === 0 ? [baseSerum.id] : next;
+    });
   const upgradeConfirmed =
     serumUpgrade === 0 || serumUpgradeConfirmedAreas.has(area.id);
   const priceConfirmed = area.price !== undefined && upgradeConfirmed;
@@ -1053,18 +1056,19 @@ function MicroneedlingConfigurator() {
               </span>
             </legend>
             <p className="mt-0 mr-0 mb-[18px] ml-0 font-[var(--font-body)] text-[14px] leading-[1.6] text-[var(--color-text-secondary)]">
-              Every treatment includes our Signature Hydrating Serum, applied as
-              the hydrating base during your treatment. Add one or more advanced
-              serums to target your specific skin goals — each is priced per
-              vial.
+              Our Signature Hydrating Serum (HA) is selected by default. Choose
+              one or more advanced serums below to replace it and target your
+              specific skin goals — each is priced per vial.
             </p>
-            <button
-              type="button"
-              onClick={() => setShowBaseSerumNote((v) => !v)}
-              aria-expanded={showBaseSerumNote}
-              aria-controls="mn-base-serum-note"
-              className="block w-full cursor-pointer rounded-[16px] border border-[var(--color-brand-primary)] bg-[var(--olive-100)] p-[18px] text-left"
-            >
+            <label className={configuratorRadioCard}>
+              <input
+                type="checkbox"
+                name="mn-serum"
+                value={baseSerum.id}
+                checked={serumIds.includes(baseSerum.id)}
+                onChange={() => toggleSerum(baseSerum.id)}
+                className="sr-only"
+              />
               <span className="flex items-start justify-between gap-[12px]">
                 <span className="min-w-0">
                   <span className="block font-[var(--font-body)] text-[15px] font-semibold text-[var(--color-text-primary)]">
@@ -1091,38 +1095,17 @@ function MicroneedlingConfigurator() {
                     ))}
                   </span>
                 </span>
-                <span className="relative mt-[2px] shrink-0">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-[22px] w-[22px] items-center justify-center rounded-[6px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)]"
-                  >
-                    <Check size={14} strokeWidth={3} className="text-white" />
-                  </span>
-                  {showBaseSerumNote && (
-                    <span
-                      id="mn-base-serum-note"
-                      className="absolute right-0 top-[calc(100%+12px)] z-10 block w-[230px] rounded-[14px] bg-white px-[14px] py-[11px] font-[var(--font-body)] text-[13px] leading-[1.55] text-[var(--color-text-secondary)] shadow-[0_10px_30px_rgba(0,0,0,0.14)]"
-                      style={{ border: "1px solid var(--color-border)" }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-[7px] right-[5px] h-[12px] w-[12px] rotate-45 bg-white"
-                        style={{
-                          borderLeft: "1px solid var(--color-border)",
-                          borderTop: "1px solid var(--color-border)",
-                        }}
-                      />
-                      This serum can&apos;t be removed — it&apos;s the hydrating
-                      base applied during every treatment so the device glides
-                      smoothly and your skin stays protected. Advanced serums
-                      are added on top of it.
-                    </span>
-                  )}
+                <span aria-hidden="true" className={configuratorCheckboxBox}>
+                  <Check
+                    size={14}
+                    strokeWidth={3}
+                    className={configuratorCheckboxCheck}
+                  />
                 </span>
               </span>
-            </button>
+            </label>
             <span className="mt-[22px] mb-[12px] block font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
-              Optional Upgrades
+              Advanced Serum Options
             </span>
             <div className="grid grid-cols-1 gap-[12px] md:grid-cols-2">
               {configuratorSerums.map((s) => (
@@ -1303,9 +1286,7 @@ function MicroneedlingConfigurator() {
                       Skincare formulation
                     </dt>
                     <dd className="m-0 text-right font-semibold text-[var(--color-text-primary)]">
-                      {selectedSerums.length > 0
-                        ? `${baseSerum.name} + ${selectedSerums.map((s) => s.name).join(", ")}`
-                        : baseSerum.name}
+                      {selectedSerums.map((s) => s.name).join(" + ")}
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-[14px] border-b border-[var(--color-border)] py-[9px]">

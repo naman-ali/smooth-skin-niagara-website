@@ -94,7 +94,7 @@ function HomeHero() {
         >
           <div
             className={cn(
-              "w-full max-w-[720px] text-center lg:-translate-x-[8%]",
+              "w-full max-w-[720px] text-center",
               "lg:max-w-[860px]",
             )}
           >
@@ -173,17 +173,6 @@ function HomeHero() {
               <GoogleReviews rating={GOOGLE_RATING} count={GOOGLE_REVIEW_COUNT} />
             </div>
           </div>
-        </div>
-
-        <div className={cn("relative z-10 w-full", "mb-[16px]")}>
-          <p
-            className={cn(
-              "text-center text-[11px] font-semibold uppercase tracking-[0.2em]",
-              "font-[var(--font-body)] text-[var(--olive-700)] opacity-[0.85]",
-            )}
-          >
-            SKIN · CONFIDENCE · CARE
-          </p>
         </div>
 
         <div

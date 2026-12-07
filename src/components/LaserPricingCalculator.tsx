@@ -12,6 +12,7 @@ import {
   LASER_DISCOUNT_TIERS,
   LASER_FULL_AREA_DISCOUNTS,
   LASER_SESSION_OPTIONS,
+  LASER_TAX_RATE,
   formatCad,
   laserAreaById,
   laserAutoMerge,
@@ -51,6 +52,7 @@ export function LaserPricingCalculator() {
   const { open: openConsultation } = useConsultation();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [sessions, setSessions] = useState<LaserSessionCount>(8);
+  const [includeTax, setIncludeTax] = useState(false);
   const [mergeNotice, setMergeNotice] = useState<{
     merges: LaserMerge[];
     previousIds: string[];
@@ -74,6 +76,8 @@ export function LaserPricingCalculator() {
       estimate.individualAreaCount >= t.minAreas &&
       estimate.individualAreaCount <= t.maxAreas,
   );
+  const totalInclTax =
+    Math.round(estimate.packageTotal * (1 + LASER_TAX_RATE) * 100) / 100;
 
   const discountRows = [
     ...LASER_DISCOUNT_TIERS.map((tier) => ({
@@ -545,15 +549,40 @@ export function LaserPricingCalculator() {
                           </span>
                         </span>
                       </div>
-                      <p className="m-0 -mt-[4px] text-right font-[var(--font-body)] text-[12px] leading-[1.4] text-[var(--color-text-secondary)]">
-                        Before applicable taxes (HST)
-                      </p>
+                      <div className="-mt-[4px] flex items-baseline justify-between gap-[10px]">
+                        <span className="font-[var(--font-body)] text-[12px] leading-[1.4] text-[var(--color-text-secondary)]">
+                          Before applicable taxes (HST)
+                        </span>
+                        <label className="flex shrink-0 cursor-pointer items-center gap-[6px] font-[var(--font-body)] text-[12px] font-medium text-[var(--color-text-secondary)]">
+                          <input
+                            type="checkbox"
+                            checked={includeTax}
+                            onChange={(e) => setIncludeTax(e.target.checked)}
+                            className="h-[13px] w-[13px] accent-[var(--olive-700)]"
+                          />
+                          Show incl. tax
+                        </label>
+                      </div>
+                      {includeTax && (
+                        <div className="flex items-baseline justify-between gap-[14px]">
+                          <span className="font-[var(--font-body)] text-[14px] font-semibold text-[var(--color-text-primary)]">
+                            Estimated total incl. 13% HST
+                          </span>
+                          <span className="font-semibold tabular-nums text-[var(--color-text-primary)]">
+                            ${formatCad(totalInclTax)}
+                          </span>
+                        </div>
+                      )}
                       <div className="flex items-baseline justify-between gap-[14px]">
                         <span className="text-[var(--color-text-secondary)]">
                           Price per session
                         </span>
                         <span className="font-medium tabular-nums text-[var(--color-text-primary)]">
-                          ${formatCad(estimate.perSession)}
+                          ${formatCad(
+                            includeTax
+                              ? totalInclTax / sessions
+                              : estimate.perSession,
+                          )}
                         </span>
                       </div>
                     </div>

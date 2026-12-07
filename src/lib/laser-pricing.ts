@@ -343,6 +343,9 @@ export function laserIndividualEquivalent(areaId: string): number | null {
 export const LASER_SESSION_OPTIONS = [1, 4, 8] as const;
 export type LaserSessionCount = (typeof LASER_SESSION_OPTIONS)[number];
 
+// Ontario HST — estimates are shown before tax by default.
+export const LASER_TAX_RATE = 0.13;
+
 export interface LaserDiscountTier {
   minAreas: number;
   maxAreas: number;

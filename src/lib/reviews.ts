@@ -832,9 +832,13 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
   },
 ];
 
-// Derived from the synced review list — floored to the nearest 10 so it
-// displays as "80+" and updates automatically as reviews are added.
-export const GOOGLE_REVIEW_COUNT = `${Math.floor(GOOGLE_REVIEWS.length / 10) * 10}+`;
+// The synced list is a subset of the full Google profile, which has 100+
+// reviews — floored to the nearest 10 and still updates automatically as
+// the synced list grows past it.
+export const GOOGLE_REVIEW_COUNT = `${Math.max(
+  100,
+  Math.floor(GOOGLE_REVIEWS.length / 10) * 10,
+)}+`;
 
 const RECENCY_ORDER = [
   "a day ago",

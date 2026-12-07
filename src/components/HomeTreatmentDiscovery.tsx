@@ -43,19 +43,6 @@ interface Treatment {
 
 const treatments: Treatment[] = [
   {
-    id: "laser",
-    eyebrow: "LASER",
-    title: "Laser Hair Removal",
-    description:
-      "Long-term hair reduction for face and body using Soprano ICE Platinum.",
-    href: "/laser-hair-removal",
-    image: "/assets/laser.jpg",
-    alt: "Laser hair removal treatment on a client's leg",
-    size: "large",
-    objectPosition: "center",
-    linkText: "Explore Laser Hair Removal",
-  },
-  {
     id: "eyelash",
     eyebrow: "LASHES",
     title: "Eyelash Extensions",
@@ -67,6 +54,19 @@ const treatments: Treatment[] = [
     size: "large",
     objectPosition: "center 25%",
     linkText: "Explore Eyelash Extensions",
+  },
+  {
+    id: "laser",
+    eyebrow: "LASER",
+    title: "Laser Hair Removal",
+    description:
+      "Long-term hair reduction for face and body using Soprano ICE Platinum.",
+    href: "/laser-hair-removal",
+    image: "/assets/laser.jpg",
+    alt: "Laser hair removal treatment on a client's leg",
+    size: "large",
+    objectPosition: "center",
+    linkText: "Explore Laser Hair Removal",
   },
   {
     id: "microneedling",

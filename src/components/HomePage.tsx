@@ -89,34 +89,35 @@ function HomeHero() {
         <div
           className={cn(
             "flex flex-1 items-center justify-center",
-            "pb-[120px]",
+            "pb-[48px] lg:pb-[120px]",
           )}
         >
           <div
             className={cn(
               "w-full max-w-[720px] text-center lg:-translate-x-[8%]",
-              "max-w-[720px]",
+              "lg:max-w-[860px]",
             )}
           >
             <div className="flex flex-col items-center gap-[12px] mb-[28px]">
               <Eyebrow>SMOOTH SKIN NIAGARA</Eyebrow>
               <h1 className="m-0 max-w-[560px] font-[var(--font-body)] text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--olive-700)]">
-                Laser Hair Removal &amp; Skin Treatments in Niagara Falls
+                Eyelash Extensions, Laser Hair Removal &amp; Skin Treatments in
+                Niagara Falls
               </h1>
               <span className="w-[64px] h-[1px] bg-[var(--olive-600)] opacity-[0.4]" />
             </div>
 
             <p
               className={cn(
-                "text-[46px] leading-[1.02] md:text-[62px] lg:text-[68px]",
+                "text-[46px] leading-[1.02] md:text-[58px] lg:text-[68px]",
                 "font-[var(--font-display)] font-normal text-[var(--color-text-primary)] mt-0 mr-0 mb-[28px] ml-0",
               )}
             >
-              The Right Skin Treatment.
+              Beautiful Lashes.{" "}
               <br className="hidden md:inline" />
-              Results You Can See.
+              Smooth Skin.{" "}
               <br className="hidden md:inline" />
-              Care You Can Trust.
+              Confidence in Every Detail.
             </p>
 
             <p
@@ -125,9 +126,9 @@ function HomeHero() {
                 "font-[var(--font-body)] text-[var(--color-text-secondary)] mt-0 mr-0 mb-[36px] ml-0 max-w-[620px]",
               )}
             >
-              Advanced skincare, laser and beauty treatments thoughtfully
-              selected around your skin, your goals and the way you want to
-              feel.
+              Expert lash artistry, advanced laser hair removal and
+              personalized skin treatments designed around your beauty, your
+              goals and your confidence.
             </p>
 
             <div
@@ -164,7 +165,7 @@ function HomeHero() {
                   borderWidth: 1,
                 }}
               >
-                Find Your Treatments
+                Explore Treatments
               </Button>
             </div>
 

@@ -405,6 +405,14 @@ export interface LaserEstimate {
   areaDiscountPercent: number;
   /** Discount rate applied to the full-area (bundle) subtotal. */
   bundleDiscountPercent: number;
+  /** Undiscounted subtotal for individually-priced areas (price × sessions). */
+  individualRegularTotal: number;
+  /** Discounted package subtotal for individually-priced areas. */
+  individualPackageTotal: number;
+  /** Undiscounted subtotal for combined "full" options (price × sessions). */
+  bundleRegularTotal: number;
+  /** Discounted package subtotal for combined "full" options. */
+  bundlePackageTotal: number;
   /**
    * Total saved vs booking the same coverage as individual areas — the sum
    * of the three savings components below.
@@ -449,10 +457,17 @@ export function laserEstimate(
     individualAreaCount > 0 ? (tier?.discounts[sessions] ?? 0) : 0;
   const bundleDiscountPercent =
     bundleSum > 0 ? LASER_FULL_AREA_DISCOUNTS[sessions] : 0;
-  const discountedPerSession =
-    individualSum * (1 - areaDiscountPercent) +
-    bundleSum * (1 - bundleDiscountPercent);
-  const regularTotal = (individualSum + bundleSum) * sessions;
+  const individualRegularTotal = individualSum * sessions;
+  const bundleRegularTotal = bundleSum * sessions;
+  // Each group is discounted and rounded separately so the two subtotals
+  // shown in the UI always add up exactly to the package total.
+  const individualPackageTotal = Math.round(
+    individualSum * (1 - areaDiscountPercent) * sessions,
+  );
+  const bundlePackageTotal = Math.round(
+    bundleSum * (1 - bundleDiscountPercent) * sessions,
+  );
+  const regularTotal = individualRegularTotal + bundleRegularTotal;
   const individualEquivalentTotal =
     selectedIds.reduce(
       (sum, id) =>
@@ -460,7 +475,7 @@ export function laserEstimate(
         (laserIndividualEquivalent(id) ?? laserAreaIndex.get(id)?.price ?? 0),
       0,
     ) * sessions;
-  const packageTotal = Math.round(discountedPerSession * sessions);
+  const packageTotal = individualPackageTotal + bundlePackageTotal;
   // The tier matrix splits additively: a tier's 1-session column is the pure
   // multi-area bonus, and the base tier's session column is the pure
   // multi-session bonus. Combined they always equal the tier's total rate.
@@ -478,6 +493,10 @@ export function laserEstimate(
     bundleAreaCount,
     areaDiscountPercent,
     bundleDiscountPercent,
+    individualRegularTotal,
+    individualPackageTotal,
+    bundleRegularTotal,
+    bundlePackageTotal,
     savings: individualEquivalentTotal - packageTotal,
     multiAreaSavings,
     multiSessionSavings,

@@ -60,6 +60,21 @@ export function LaserPricingCalculator() {
   const zoneCount = laserZoneCount(selectedIds);
   const hasSelection = selectedIds.length > 0;
 
+  const selectedAreas = selectedIds
+    .map((id) => laserAreaById(id))
+    .filter((a) => a !== undefined);
+  const individualItems = selectedAreas.filter(
+    (a) => laserIndividualEquivalent(a.id) === null,
+  );
+  const bundleItems = selectedAreas.filter(
+    (a) => laserIndividualEquivalent(a.id) !== null,
+  );
+  const individualTier = LASER_DISCOUNT_TIERS.find(
+    (t) =>
+      estimate.individualAreaCount >= t.minAreas &&
+      estimate.individualAreaCount <= t.maxAreas,
+  );
+
   const discountRows = [
     ...LASER_DISCOUNT_TIERS.map((tier) => ({
       label: tier.label,
@@ -276,13 +291,6 @@ export function LaserPricingCalculator() {
                     const preview = hasSelection
                       ? laserEstimate(selectedIds, count)
                       : null;
-                    // Badge shows the package discount only — bundle savings
-                    // are built-in pricing, not a session-count discount.
-                    const previewDiscount =
-                      preview && preview.regularTotal > 0
-                        ? (preview.regularTotal - preview.packageTotal) /
-                          preview.regularTotal
-                        : 0;
                     return (
                       <label key={count} className={sessionCard}>
                         <input
@@ -300,11 +308,6 @@ export function LaserPricingCalculator() {
                               ? "Single Session"
                               : `${count} Sessions`}
                           </span>
-                          {previewDiscount > 0 && (
-                            <span className="mt-[4px] inline-block font-[var(--font-body)] text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-brand-primary)] bg-[var(--olive-100)] px-[8px] py-[2px] rounded-[999px] group-has-[:checked]:bg-white">
-                              Save {Math.round(previewDiscount * 100)}%
-                            </span>
-                          )}
                         </span>
                         <span className="font-[var(--font-body)] text-[15px] font-semibold tabular-nums text-[var(--color-text-primary)]">
                           {preview !== null
@@ -324,8 +327,8 @@ export function LaserPricingCalculator() {
                 </h3>
                 <p className="mt-0 mr-0 mb-[16px] ml-0 font-[var(--font-body)] text-[14px] leading-[1.6] text-[var(--color-text-secondary)]">
                   The more areas and sessions you choose, the more you save.
-                  Your discount is applied once to your package total, based on
-                  the number of areas and sessions selected.
+                  Individual areas and full area treatments are discounted
+                  separately — your estimate shows each part of the total.
                 </p>
                 <div className="overflow-x-auto rounded-[16px] border border-[var(--color-border)] bg-white">
                   <table className="w-full min-w-[420px] border-collapse font-[var(--font-body)] text-[14px]">
@@ -459,37 +462,79 @@ export function LaserPricingCalculator() {
                       </div>
                     </dl>
 
-                    <div className="mt-[16px] space-y-[8px] font-[var(--font-body)] text-[14px]">
-                      <div className="flex items-baseline justify-between gap-[14px]">
-                        <span className="text-[var(--color-text-secondary)]">
-                          {estimate.bundleSavings > 0
-                            ? "If booked individually"
-                            : "Regular price"}
-                        </span>
-                        <span className="font-medium tabular-nums text-[var(--color-text-primary)]">
-                          ${formatCad(estimate.individualEquivalentTotal)}
-                        </span>
-                      </div>
+                    <div className="mt-[16px] space-y-[10px] font-[var(--font-body)] text-[14px]">
                       {(
                         [
-                          ["Full treatment savings", estimate.bundleSavings],
-                          ["Multi-session savings", estimate.multiSessionSavings],
-                          ["Multi-area savings", estimate.multiAreaSavings],
+                          {
+                            title: "Individual treatment areas",
+                            items: individualItems,
+                            regular: estimate.individualRegularTotal,
+                            discounted: estimate.individualPackageTotal,
+                            discountLabel: individualTier
+                              ? `${individualTier.label} discount`
+                              : "Multi-area discount",
+                            percent: estimate.areaDiscountPercent,
+                          },
+                          {
+                            title: "Full area treatments",
+                            items: bundleItems,
+                            regular: estimate.bundleRegularTotal,
+                            discounted: estimate.bundlePackageTotal,
+                            discountLabel: "Full area discount",
+                            percent: estimate.bundleDiscountPercent,
+                          },
                         ] as const
-                      ).map(([label, amount]) =>
-                        amount > 0 ? (
+                      )
+                        .filter((group) => group.items.length > 0)
+                        .map((group) => (
                           <div
-                            key={label}
-                            className="flex items-baseline justify-between gap-[14px] text-[var(--color-brand-primary)]"
+                            key={group.title}
+                            className="rounded-[14px] border border-[var(--color-border)] bg-white px-[14px] py-[12px]"
                           >
-                            <span>{label}</span>
-                            <span className="font-medium tabular-nums">
-                              −${formatCad(amount)}
-                            </span>
+                            <div className="mb-[6px] font-[var(--font-body)] text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-text-secondary)]">
+                              {group.title}
+                            </div>
+                            {group.items.map((area) => (
+                              <div
+                                key={area.id}
+                                className="flex items-baseline justify-between gap-[14px] py-[3px]"
+                              >
+                                <span className="min-w-0 text-[13px] leading-[1.45] text-[var(--color-text-primary)]">
+                                  {area.label}
+                                  <span className="text-[var(--color-text-secondary)]">
+                                    {" "}
+                                    — ${formatCad(area.price)} × {sessions}{" "}
+                                    {sessions === 1 ? "session" : "sessions"}
+                                  </span>
+                                </span>
+                                <span className="shrink-0 font-medium tabular-nums text-[var(--color-text-primary)]">
+                                  ${formatCad(area.price * sessions)}
+                                </span>
+                              </div>
+                            ))}
+                            {group.percent > 0 && (
+                              <div className="flex items-baseline justify-between gap-[14px] py-[3px] text-[var(--color-brand-primary)]">
+                                <span className="text-[13px]">
+                                  {group.discountLabel} (
+                                  {Math.round(group.percent * 100)}% off)
+                                </span>
+                                <span className="shrink-0 font-medium tabular-nums">
+                                  −${formatCad(group.regular - group.discounted)}
+                                </span>
+                              </div>
+                            )}
+                            <div className="mt-[6px] flex items-baseline justify-between gap-[14px] border-t border-[var(--color-border)] pt-[8px]">
+                              <span className="font-semibold text-[var(--color-text-primary)]">
+                                Subtotal
+                              </span>
+                              <span className="font-semibold tabular-nums text-[var(--color-text-primary)]">
+                                ${formatCad(group.discounted)}
+                              </span>
+                            </div>
                           </div>
-                        ) : null,
-                      )}
-                      <div className="mt-[14px] flex items-baseline justify-between gap-[14px] border-t border-[var(--color-border)] pt-[14px]">
+                        ))}
+
+                      <div className="flex items-baseline justify-between gap-[14px] border-t border-[var(--color-border)] pt-[14px]">
                         <span className="font-[var(--font-body)] text-[15px] font-semibold text-[var(--color-text-primary)]">
                           Package price
                         </span>
@@ -508,6 +553,16 @@ export function LaserPricingCalculator() {
                           ${formatCad(estimate.perSession)}
                         </span>
                       </div>
+                      {estimate.savings > 0 && (
+                        <div className="flex items-baseline justify-between gap-[14px] text-[var(--color-brand-primary)]">
+                          <span>
+                            Total savings vs booking each area separately
+                          </span>
+                          <span className="font-semibold tabular-nums">
+                            −${formatCad(estimate.savings)}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </>
                 )}

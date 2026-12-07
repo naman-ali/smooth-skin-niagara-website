@@ -556,16 +556,6 @@ export function LaserPricingCalculator() {
                           ${formatCad(estimate.perSession)}
                         </span>
                       </div>
-                      {estimate.savings > 0 && (
-                        <div className="flex items-baseline justify-between gap-[14px] text-[var(--color-brand-primary)]">
-                          <span>
-                            Total savings vs booking each area separately
-                          </span>
-                          <span className="font-semibold tabular-nums">
-                            −${formatCad(estimate.savings)}
-                          </span>
-                        </div>
-                      )}
                     </div>
                   </>
                 )}

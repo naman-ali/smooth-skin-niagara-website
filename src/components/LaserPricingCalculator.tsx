@@ -545,6 +545,9 @@ export function LaserPricingCalculator() {
                           </span>
                         </span>
                       </div>
+                      <p className="m-0 -mt-[4px] text-right font-[var(--font-body)] text-[12px] leading-[1.4] text-[var(--color-text-secondary)]">
+                        Before applicable taxes (HST)
+                      </p>
                       <div className="flex items-baseline justify-between gap-[14px]">
                         <span className="text-[var(--color-text-secondary)]">
                           Price per session
@@ -584,9 +587,9 @@ export function LaserPricingCalculator() {
                       className="mt-[1px] shrink-0 text-[var(--color-text-secondary)]"
                     />
                     <span>
-                      Pricing shown in Canadian dollars. Treatment suitability
-                      and final pricing will be confirmed during your
-                      consultation.
+                      Pricing shown in Canadian dollars, before applicable
+                      taxes (HST). Treatment suitability and final pricing
+                      will be confirmed during your consultation.
                     </span>
                   </p>
                 </div>

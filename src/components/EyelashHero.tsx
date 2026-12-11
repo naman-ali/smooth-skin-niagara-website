@@ -59,7 +59,7 @@ export function EyelashHero() {
       <div
         className={cn(
           "relative z-10 mx-auto flex w-full flex-1 flex-col items-center justify-center",
-          "max-w-[var(--container-max)] py-0 px-3 lg:px-[53px]",
+          "max-w-[var(--container-max)] px-5 pt-[40px] pb-[52px] sm:px-8 lg:px-[53px] lg:py-0",
         )}
       >
         <div
@@ -72,7 +72,7 @@ export function EyelashHero() {
           <div
             className={cn(
               "flex items-center justify-center gap-3.5",
-              "mb-[28px]",
+              "mb-[20px] lg:mb-[28px]",
             )}
           >
             <h1
@@ -91,7 +91,7 @@ export function EyelashHero() {
           <p
             className={cn(
               "font-normal",
-              "font-[var(--font-display)] text-[44px] leading-[1.05] text-[var(--ink-900)] lg:text-[80px] mt-0 mr-0 mb-[28px] ml-0 text-center",
+              "font-[var(--font-display)] text-[44px] leading-[1.05] text-[var(--ink-900)] lg:text-[80px] mt-0 mr-0 mb-[18px] ml-0 text-center lg:mb-[28px]",
             )}
           >
             Wake Up With
@@ -102,8 +102,8 @@ export function EyelashHero() {
           {/* Subheadline */}
           <p
             className={cn(
-              "text-lg leading-relaxed",
-              "font-[var(--font-body)] text-[var(--ink-600)] mt-0 mr-0 mb-[40px] ml-0 max-w-[520px] text-center",
+              "text-lg leading-normal lg:leading-relaxed",
+              "font-[var(--font-body)] text-[var(--ink-600)] mt-0 mr-0 mb-[28px] ml-0 max-w-[520px] text-center lg:mb-[40px]",
             )}
           >
             Custom lash extensions designed around your eye shape, natural
@@ -115,7 +115,7 @@ export function EyelashHero() {
           <div
             className={cn(
               "flex flex-wrap items-center justify-center gap-4",
-              "mb-[32px]",
+              "mb-[24px] lg:mb-[32px]",
             )}
           >
             <Button

@@ -516,9 +516,9 @@ function MicroneedlingAftercare() {
         </li>
         <li className="pl-[6px]">
           Do not take anti-inflammatory medications such as ibuprofen, Motrin,
-          or Advil for at least 3 days prior to your microneedling session.
-          These may interfere with the natural inflammatory process that is
-          critical for skin rejuvenation.
+          or Advil for at least 3 days prior to your microneedling session
+          unless they were prescribed to you. These may interfere with the
+          natural inflammatory process that is critical for skin rejuvenation.
         </li>
         <li className="pl-[6px]">
           Avoid IPL/laser procedures, unprotected sun exposure, or sunburn for
@@ -538,8 +538,9 @@ function MicroneedlingAftercare() {
           days prior to and the day of the treatment.
         </li>
         <li className="pl-[6px]">
-          Avoid blood-thinning agents for one week prior because bruising is a
-          common side effect of microneedling.
+          Let us know before booking if you take blood-thinning medications,
+          as bruising is a common side effect of microneedling. Always speak
+          with your prescriber before making any changes to your medication.
         </li>
       </ul>
 
@@ -593,7 +594,8 @@ function MicroneedlingAftercare() {
       <ul className="list-disc pl-[20px] mb-[28px] space-y-[12px] font-[var(--font-body)] text-[16px] leading-[1.7] text-[var(--color-text-secondary)]">
         <li className="pl-[6px]">
           Do not take any anti-inflammatory medications for one week after the
-          procedure.
+          procedure unless they were prescribed to you &mdash; check with your
+          prescriber before making any changes to your medication.
         </li>
         <li className="pl-[6px]">
           Do not use ice on your face, and avoid using arnica/bromelain. These

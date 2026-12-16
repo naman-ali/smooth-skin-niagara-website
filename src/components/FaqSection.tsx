@@ -315,6 +315,23 @@ const defaultCategories: {
           </>
         ),
       },
+      {
+        q: "Can clients under 18 have laser hair removal?",
+        a: (
+          <>
+            <p>
+              Clients under the age of 18 may be treated with the{" "}
+              <strong>consent of a parent or legal guardian</strong>.
+            </p>
+            <p>
+              A parent or guardian must review and confirm the consent form on
+              the client&rsquo;s behalf before treatment begins. If you are
+              booking for a minor, please let us know when scheduling your
+              consultation.
+            </p>
+          </>
+        ),
+      },
     ],
   },
   {

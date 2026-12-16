@@ -22,7 +22,7 @@ const treatments: TreatmentCard[] = [
     name: "Classic",
     descriptor: "SOFT & NATURAL",
     description:
-      "One extension per natural lash for clean, effortless definition.",
+      "Precision 1:1 lash application for natural, elegant definition, customized to complement your individual eye shape and natural lashes.",
     priceLabel: "FULL SET",
     price: "$150",
     maintenance: "2 Week Fill $50 · 3 Week Fill $55 · Removal $25",
@@ -34,7 +34,7 @@ const treatments: TreatmentCard[] = [
     name: "Hybrid",
     descriptor: "TEXTURED & FULLER",
     description:
-      "A blend of Classic and Volume techniques for added fullness with a soft, dimensional finish.",
+      "A combination of classic and volume techniques for a textured, dimensional lash look with customized fullness and definition.",
     priceLabel: "FULL SET",
     price: "$160",
     maintenance: "2 Week Fill $70 · 3 Week Fill $80 · Removal $25",
@@ -46,7 +46,7 @@ const treatments: TreatmentCard[] = [
     name: "Volume",
     descriptor: "FULL & FLUFFY",
     description:
-      "Lightweight volume fans create a fuller, softer look that can be customized from refined to more dramatic.",
+      "Advanced volume techniques using lightweight lash fans to create beautifully layered lashes with customized density and fullness.",
     priceLabel: "FULL SET",
     price: "$190",
     maintenance: "2 Week Fill $80 · 3 Week Fill $100 · Removal $25",
@@ -103,7 +103,7 @@ function TreatmentCard({ card }: { card: TreatmentCard }) {
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         <img
           src={card.image}
-          alt={card.name}
+          alt={`${card.name} lash service at Smooth Skin Niagara in Niagara Falls`}
           className="h-full w-full object-cover"
         />
         <span

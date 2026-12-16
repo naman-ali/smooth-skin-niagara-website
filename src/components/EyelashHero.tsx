@@ -94,7 +94,7 @@ export function EyelashHero() {
               "font-[var(--font-display)] text-[44px] leading-[1.05] text-[var(--ink-900)] lg:text-[80px] mt-0 mr-0 mb-[18px] ml-0 text-center lg:mb-[28px]",
             )}
           >
-            Wake Up With
+            Wake Up With{" "}
             <br className="hidden md:inline" />
             Lashes You <em style={{ fontStyle: "italic" }}>Love</em>.
           </p>
@@ -106,9 +106,11 @@ export function EyelashHero() {
               "font-[var(--font-body)] text-[var(--ink-600)] mt-0 mr-0 mb-[28px] ml-0 max-w-[520px] text-center lg:mb-[40px]",
             )}
           >
-            Custom lash extensions designed around your eye shape, natural
-            lashes and the look you want — from soft and subtle to full and
-            dramatic.
+            Professional classic, hybrid and volume eyelash extensions in
+            Niagara Falls, applied by an Xtreme Lashes Certified Master Stylist
+            with advanced training in Russian Volume techniques. Every lash set
+            is customized to complement your eye shape, natural lashes and
+            desired look.
           </p>
 
           {/* CTAs */}

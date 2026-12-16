@@ -26,9 +26,10 @@ export default function Footer() {
               className="h-[52px] mb-4"
             />
             <p className="text-[15px] leading-[1.7] text-[var(--color-text-secondary)] mt-0 mr-0 mb-4 md:mb-[22px] ml-0">
-              Niagara Falls&apos; trusted destination for premium laser hair
-              removal and advanced skincare. Serving Ontario with over 10 years
-              of experience.
+              Your trusted beauty studio in Niagara Falls, specializing in
+              professional eyelash extensions, advanced laser hair removal and
+              skincare treatments, with over 10 years of beauty industry
+              experience.
             </p>
             <div className="flex gap-[18px]">
               <a

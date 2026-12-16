@@ -108,7 +108,7 @@ export function CtaSection({
   eyebrow = "READY TO TAKE THE NEXT STEP?",
   heading = (
     <>
-      Your Best Results Start
+      Your Best Results Start{" "}
       <br className="hidden md:inline" />
       With the Right Plan
     </>

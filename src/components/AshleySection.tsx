@@ -5,7 +5,68 @@ import * as TestimonialQuoteModule from "@/components/design-system/trust/Testim
 
 const TestimonialQuote: any = (TestimonialQuoteModule as any).TestimonialQuote;
 
-export function AshleySection() {
+type AshleySectionVariant = "default" | "lashes";
+
+const sectionContent: Record<
+  AshleySectionVariant,
+  {
+    eyebrow: string;
+    title: string;
+    titleClassName: string;
+    subtitle: string;
+    paragraphs: React.ReactNode[];
+    imageAlt: string;
+  }
+> = {
+  default: {
+    eyebrow: "Meet Ashley",
+    title: "Ashley",
+    titleClassName:
+      "font-[var(--font-display)] font-medium text-[36px] leading-[1.1] lg:text-[48px] text-[var(--color-text-primary)] mt-0 mr-0 mb-[8px] ml-0",
+    subtitle: "The expert behind Smooth Skin Niagara",
+    paragraphs: [
+      <>
+        Ashley is the founder of Smooth Skin Niagara and personally performs
+        every treatment. With more than 10 years of experience, she is known
+        for her thoughtful, professional approach and her ability to make every
+        client feel comfortable and confident right away.
+      </>,
+    ],
+    imageAlt: "Ashley Romano, founder of Smooth Skin Niagara",
+  },
+  lashes: {
+    eyebrow: "Meet Ashley",
+    title: "Meet Your Certified Master Lash Stylist",
+    titleClassName:
+      "font-[var(--font-display)] font-medium text-[30px] leading-[1.15] lg:text-[40px] text-[var(--color-text-primary)] mt-0 mr-0 mb-[8px] ml-0",
+    subtitle: "Xtreme Lashes Certified Professional & Trained Lash Educator",
+    paragraphs: [
+      <>
+        Ashley is an Xtreme Lashes Certified Master Stylist and trained lash
+        educator with advanced certification in Russian Volume eyelash
+        extensions.
+      </>,
+      <>
+        Her expertise combines precision application, customized lash styling
+        and advanced techniques, with an emphasis on natural lash health,
+        comfort and retention.
+      </>,
+      <>
+        From subtle classic lashes to beautifully layered volume sets, each
+        appointment is tailored to complement your individual features.
+      </>,
+    ],
+    imageAlt:
+      "Ashley, Xtreme Lashes Certified Master Lash Stylist in Niagara Falls",
+  },
+};
+
+export function AshleySection({
+  variant = "default",
+}: {
+  variant?: AshleySectionVariant;
+}) {
+  const content = sectionContent[variant];
   const rightTestimonials = [
     {
       quote: (
@@ -82,7 +143,7 @@ export function AshleySection() {
       <div className="relative max-w-[var(--container-max)] mt-0 mr-auto mb-0 ml-auto flex flex-wrap gap-[32px] items-start">
         <img
           src="/assets/ashley-1.png"
-          alt="Ashley Romano, founder of Smooth Skin Niagara"
+          alt={content.imageAlt}
           className="w-full max-w-[480px] h-[400px] sm:h-[460px] object-cover object-top mx-auto lg:hidden"
           style={{
             filter: "drop-shadow(0 20px 32px rgba(79, 91, 58, 0.16))",
@@ -91,18 +152,18 @@ export function AshleySection() {
         <div className="w-full min-w-0 lg:flex-[1_1_320px] lg:min-w-[280px] lg:max-w-[380px]">
           <div className="flex items-center gap-[13px] mb-[22px]">
             <span className="font-[var(--font-body)] text-[12px] tracking-[0.16em] uppercase text-[var(--color-brand-primary)] font-bold">
-              Meet Ashley
+              {content.eyebrow}
             </span>
             <span className="w-[48px] h-[1px] bg-[var(--color-border-strong)]" />
           </div>
           <h2
-            className="font-[var(--font-display)] font-medium text-[36px] leading-[1.1] lg:text-[48px] text-[var(--color-text-primary)] mt-0 mr-0 mb-[8px] ml-0"
+            className={content.titleClassName}
             style={{
               textShadow:
                 "0 1px 12px var(--olive-50), 0 1px 3px var(--olive-50)",
             }}
           >
-            Ashley
+            {content.title}
           </h2>
           <h3
             className="font-[var(--font-display)] font-normal text-[22px] leading-[1.3] text-[var(--color-brand-deep)] mt-0 mr-0 mb-[22px] ml-0"
@@ -111,20 +172,22 @@ export function AshleySection() {
                 "0 1px 12px var(--olive-50), 0 1px 3px var(--olive-50)",
             }}
           >
-            The expert behind Smooth Skin Niagara
+            {content.subtitle}
           </h3>
-          <p
-            className="font-[var(--font-body)] text-[16px] leading-[1.7] text-[var(--color-text-primary)] mt-0 mr-0 mb-[26px] ml-0"
-            style={{
-              textShadow:
-                "0 1px 14px var(--olive-50), 0 1px 4px var(--olive-50), 0 1px 4px var(--olive-50)",
-            }}
-          >
-            Ashley is the founder of Smooth Skin Niagara and personally performs
-            every treatment. With more than 10 years of experience, she is known
-            for her thoughtful, professional approach and her ability to make
-            every client feel comfortable and confident right away.
-          </p>
+          <div className="mt-0 mr-0 mb-[26px] ml-0">
+            {content.paragraphs.map((paragraph, i) => (
+              <p
+                key={i}
+                className="font-[var(--font-body)] text-[16px] leading-[1.7] text-[var(--color-text-primary)] m-0 mb-[16px] last:mb-0"
+                style={{
+                  textShadow:
+                    "0 1px 14px var(--olive-50), 0 1px 4px var(--olive-50), 0 1px 4px var(--olive-50)",
+                }}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
           <div className="hidden lg:block">
             <TestimonialQuote
               quote={
@@ -177,7 +240,7 @@ export function AshleySection() {
       </div>
       <img
         src="/assets/ashley-1.png"
-        alt="Ashley Romano, founder of Smooth Skin Niagara"
+        alt={content.imageAlt}
         className="hidden lg:block absolute bottom-0 left-1/2 -translate-x-1/2 h-[90%] w-auto object-contain pointer-events-none"
         style={{
           filter: "drop-shadow(0 24px 40px rgba(79, 91, 58, 0.18))",

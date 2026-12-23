@@ -92,6 +92,12 @@ export const laserFaqCategories = [
               Your exact treatment plan depends on the area being treated, your
               hair and skin type, and how your body responds.
             </p>
+            <p>
+              Learn more in our article:{" "}
+              <a href="/blog/how-many-laser-hair-removal-sessions">
+                How Many Laser Hair Removal Sessions Do You Need?
+              </a>
+            </p>
           </>
         ),
       },

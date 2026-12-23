@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/HomePage";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webSiteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Smooth Skin Niagara | Laser & Skin Treatments in Niagara Falls",
@@ -10,5 +11,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Home() {
-  return <HomePage />;
+  return (
+    <>
+      <JsonLd data={webSiteJsonLd()} />
+      <HomePage />
+    </>
+  );
 }

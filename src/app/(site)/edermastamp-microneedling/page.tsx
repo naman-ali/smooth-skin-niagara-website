@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import MicroneedlingPage from "@/components/MicroneedlingPage";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { microneedlingFaqCategories } from "@/lib/microneedling-faq";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  pageMetadata,
+  serviceBySlug,
+  serviceJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Microneedling Niagara Falls | eDermaStamp | Smooth Skin Niagara",
@@ -14,12 +21,12 @@ export default function EdermastampMicroneedlingPage() {
   return (
     <>
       <JsonLd
-        data={serviceJsonLd({
-          name: "eDermaStamp Microneedling",
-          path: "/edermastamp-microneedling",
-          description:
-            "eDermaStamp microneedling treatments at Smooth Skin Niagara in Niagara Falls, Ontario.",
-        })}
+        data={serviceJsonLd(serviceBySlug("edermastamp-microneedling")!)}
+      />
+      <JsonLd
+        data={faqPageJsonLd(
+          microneedlingFaqCategories.flatMap((c) => c.questions),
+        )}
       />
       <JsonLd
         data={breadcrumbJsonLd([

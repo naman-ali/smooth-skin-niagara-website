@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import OxyGeneoPage from "@/components/OxyGeneoPage";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { oxygeneoFaqCategories } from "@/lib/oxygeneo-faq";
+import {
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+  pageMetadata,
+  serviceBySlug,
+  serviceJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title:
@@ -15,12 +22,12 @@ export default function OxygeneoSuperFacialPage() {
   return (
     <>
       <JsonLd
-        data={serviceJsonLd({
-          name: "OxyGeneo 3-in-1 Super Facial",
-          path: "/oxygeneo-3-1-super-facial",
-          description:
-            "OxyGeneo 3-in-1 Super Facial treatments at Smooth Skin Niagara in Niagara Falls, Ontario.",
-        })}
+        data={serviceJsonLd(serviceBySlug("oxygeneo-3-1-super-facial")!)}
+      />
+      <JsonLd
+        data={faqPageJsonLd(
+          oxygeneoFaqCategories.flatMap((c) => c.questions),
+        )}
       />
       <JsonLd
         data={breadcrumbJsonLd([

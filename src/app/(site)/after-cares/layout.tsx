@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Treatment After-Care Instructions | Smooth Skin Niagara",
@@ -10,5 +11,15 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function AfterCaresLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "After-Care", path: "/after-cares" },
+        ])}
+      />
+      {children}
+    </>
+  );
 }

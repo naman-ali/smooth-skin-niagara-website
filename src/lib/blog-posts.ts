@@ -104,21 +104,23 @@ export function blogPostJsonLd(post: BlogPost) {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${SITE_URL}/blog/${post.slug}#blogposting`,
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
+    dateModified: post.date,
     image: `${SITE_URL}${post.image}`,
     author: {
-      "@type": "Organization",
-      name: "Smooth Skin Niagara",
-      url: SITE_URL,
+      "@type": "Person",
+      name: "Ashley Wojnowski",
+      url: `${SITE_URL}/about-us`,
     },
-    publisher: {
-      "@type": "Organization",
-      name: "Smooth Skin Niagara",
-      url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#business` },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/blog/${post.slug}`,
     },
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    inLanguage: "en-CA",
   };
 }
 

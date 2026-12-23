@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import ExosomeTherapyPage from "@/components/ExosomeTherapyPage";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  pageMetadata,
+  serviceBySlug,
+  serviceJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title:
@@ -23,14 +28,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ExosomeTherapy() {
   return (
     <>
-      <JsonLd
-        data={serviceJsonLd({
-          name: "Exosome Therapy",
-          path: "/exosome-therapy",
-          description:
-            "Topical exosome therapy at Smooth Skin Niagara in Niagara Falls, Ontario.",
-        })}
-      />
+      <JsonLd data={serviceJsonLd(serviceBySlug("exosome-therapy")!)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

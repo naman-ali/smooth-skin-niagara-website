@@ -1,9 +1,12 @@
 import { ReactNode } from "react";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
+import { cellumaFaqCategories } from "@/lib/celluma-faq";
 import {
   breadcrumbJsonLd,
+  faqPageJsonLd,
   pageMetadata,
+  serviceBySlug,
   serviceJsonLd,
 } from "@/lib/seo";
 
@@ -18,12 +21,12 @@ export default function CellumaLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <JsonLd
-        data={serviceJsonLd({
-          name: "Celluma LED Light Therapy",
-          path: "/celluma-led-light-therapy",
-          description:
-            "Celluma LED light therapy sessions at Smooth Skin Niagara in Niagara Falls, Ontario.",
-        })}
+        data={serviceJsonLd(serviceBySlug("celluma-led-light-therapy")!)}
+      />
+      <JsonLd
+        data={faqPageJsonLd(
+          cellumaFaqCategories.flatMap((c) => c.questions),
+        )}
       />
       <JsonLd
         data={breadcrumbJsonLd([

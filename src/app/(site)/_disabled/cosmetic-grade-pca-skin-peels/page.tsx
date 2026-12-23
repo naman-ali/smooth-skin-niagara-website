@@ -15,10 +15,13 @@ export default function CosmeticGradePcaSkinPeelsPage() {
     <>
       <JsonLd
         data={serviceJsonLd({
+          slug: "cosmetic-grade-pca-skin-peels",
           name: "PCA SKIN Chemical Peels",
+          serviceType: "Chemical peel",
           path: "/cosmetic-grade-pca-skin-peels",
           description:
             "PCA SKIN chemical peel treatments at Smooth Skin Niagara in Niagara Falls, Ontario.",
+          image: "/assets/pca.jpg",
         })}
       />
       <JsonLd

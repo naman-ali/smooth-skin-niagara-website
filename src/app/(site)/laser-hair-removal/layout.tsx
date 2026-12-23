@@ -1,9 +1,12 @@
 import { ReactNode } from "react";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
+import { laserFaqCategories } from "@/lib/laser-faq";
 import {
   breadcrumbJsonLd,
+  faqPageJsonLd,
   pageMetadata,
+  serviceBySlug,
   serviceJsonLd,
 } from "@/lib/seo";
 
@@ -21,13 +24,11 @@ export default function LaserHairRemovalLayout({
 }) {
   return (
     <>
+      <JsonLd data={serviceJsonLd(serviceBySlug("laser-hair-removal")!)} />
       <JsonLd
-        data={serviceJsonLd({
-          name: "Laser Hair Removal",
-          path: "/laser-hair-removal",
-          description:
-            "Soprano ICE Platinum laser hair removal treatments at Smooth Skin Niagara in Niagara Falls, Ontario.",
-        })}
+        data={faqPageJsonLd(
+          laserFaqCategories.flatMap((c) => c.questions),
+        )}
       />
       <JsonLd
         data={breadcrumbJsonLd([

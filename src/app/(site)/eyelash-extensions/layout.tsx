@@ -1,9 +1,12 @@
 import { ReactNode } from "react";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
+import { eyelashFaqItems } from "@/lib/eyelash-faq";
 import {
   breadcrumbJsonLd,
+  faqPageJsonLd,
   pageMetadata,
+  serviceBySlug,
   serviceJsonLd,
 } from "@/lib/seo";
 
@@ -26,14 +29,8 @@ export const metadata: Metadata = pageMetadata({
 export default function EyelashLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <JsonLd
-        data={serviceJsonLd({
-          name: "Eyelash Extensions & Lash Lift",
-          path: "/eyelash-extensions",
-          description:
-            "Classic, hybrid and volume eyelash extensions plus lash lift & tint in Niagara Falls, Ontario, applied by an Xtreme Lashes Certified Master Stylist at Smooth Skin Niagara.",
-        })}
-      />
+      <JsonLd data={serviceJsonLd(serviceBySlug("eyelash-extensions")!)} />
+      <JsonLd data={faqPageJsonLd(eyelashFaqItems)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

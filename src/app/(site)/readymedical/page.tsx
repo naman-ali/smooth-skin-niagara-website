@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import ReadyMedicalPage from "@/components/ReadyMedicalPage";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  pageMetadata,
+  serviceBySlug,
+  serviceJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "ReadyMedical Healing Solutions Niagara Falls | Smooth Skin Niagara",
@@ -21,6 +26,7 @@ export const metadata: Metadata = pageMetadata({
 export default function ReadyMedical() {
   return (
     <>
+      <JsonLd data={serviceJsonLd(serviceBySlug("readymedical")!)} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

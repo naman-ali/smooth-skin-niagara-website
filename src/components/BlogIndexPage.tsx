@@ -1,10 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 
+const ALL_CATEGORIES = "All";
+
+const categories = [
+  ALL_CATEGORIES,
+  ...new Set(BLOG_POSTS.map((post) => post.category)),
+];
+
+const sortedPosts = [...BLOG_POSTS].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
+
 export function BlogIndexPage() {
+  const [activeCategory, setActiveCategory] = useState(ALL_CATEGORIES);
+
+  const posts =
+    activeCategory === ALL_CATEGORIES
+      ? sortedPosts
+      : sortedPosts.filter((post) => post.category === activeCategory);
+
   return (
     <>
       <Header />
@@ -27,8 +46,29 @@ export function BlogIndexPage() {
               your first appointment.
             </p>
 
+            <div className="mb-[36px] flex flex-wrap gap-[10px]">
+              {categories.map((category) => {
+                const isActive = category === activeCategory;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    className={`cursor-pointer rounded-full border px-[18px] py-[9px] font-[var(--font-body)] text-[12px] font-bold uppercase tracking-[0.14em] transition-colors duration-200 ${
+                      isActive
+                        ? "border-[var(--olive-700)] bg-[var(--olive-700)] text-white"
+                        : "border-[var(--color-border)] bg-white text-[var(--color-text-secondary)] hover:border-[var(--olive-600)] hover:text-[var(--color-brand-primary)]"
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="grid grid-cols-1 gap-[32px] md:grid-cols-2 lg:grid-cols-3">
-              {BLOG_POSTS.map((post) => (
+              {posts.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
